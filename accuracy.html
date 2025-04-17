@@ -1,41 +1,36 @@
 <!DOCTYPE html><html><head><title>R: Accuracy</title>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
-<script type="text/javascript">
-const macros = { "\\R": "\\textsf{R}", "\\code": "\\texttt"};
-function processMathHTML() {
-    var l = document.getElementsByClassName('reqn');
-    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
-    return;
-}</script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+<link href="/doc/html/prism.css" rel="stylesheet" />
+<link rel="stylesheet" href="/doc/html/katex/katex.css">
+<script type="text/javascript" src="/doc/html/katex-config.js"></script>
+<script defer src="/doc/html/katex/katex.js"
     onload="processMathHTML();"></script>
-<link rel="stylesheet" type="text/css" href="R.css" />
+<link rel="stylesheet" type="text/css" href="/doc/html/R.css" />
 </head><body><div class="container"><main>
 
-<table style="width: 100%;"><tr><td>accuracy</td><td style="text-align: right;">R Documentation</td></tr></table>
+<table style="width: 100%;"><tr><td>accuracy {SLmetrics}</td><td style="text-align: right;">R Documentation</td></tr></table>
 
 <h2>Accuracy</h2>
 
 <h3>Description</h3>
 
-<p>A S3 generic function for calculating the accuracy score of a classification model. <code>accuracy()</code> handles the input as is - and therefore there are no sanity checks.
-If the data contains NA, or <code>length(x) != length(y)</code> you are left at the mercy of compiler.
+<p>A S3 generic function for calculating the accuracy score of a classification model. <code><a href="../../SLmetrics/help/accuracy">accuracy()</a></code> handles the input as is - and therefore there are no sanity checks.
+If the data contains <a href="../../SLmetrics/help/NA">NA</a>, or <code>length(x) != length(y)</code> you are left at the mercy of compiler.
 </p>
 
 
 <h4>Efficient evaluation</h4>
 
-<p>The canonical way of measuring the performance of a classification model is to use the <code>accuracy.cmatrix()</code>-method. <code>accuracy.factor()</code> calls <code>cmatrix()</code> internally, and for multiple measures there is significant speed and memory efficiency gain in constructing the confusion matrix first.
+<p>The canonical way of measuring the performance of a classification model is to use the <code><a href="../../SLmetrics/help/accuracy.cmatrix">accuracy.cmatrix()</a></code>-method. <code><a href="../../SLmetrics/help/accuracy.factor">accuracy.factor()</a></code> calls <code><a href="../../SLmetrics/help/cmatrix">cmatrix()</a></code> internally, and for multiple measures there is significant speed and memory efficiency gain in constructing the confusion matrix first.
 </p>
 
 
 
 <h4>Defensive measures</h4>
 
-<p>As everything is based on pointers internally values as NA and out of bounds values (<code>length(x) != length(y)</code>) the compiler does not know how to react - this is undefined behaviour. And therefore it is not enough to wrap your call in <code>try()</code> or <code>tryCatch()</code> to recover from sudden errors. Your <code>R</code>-session <em>will</em> most likely just crash.
-A workaround is to create a wrapper around <code>accuracy()</code> and any other evaluation metrics you are planning to use, and do the sanity checks before it reaches <code>accuracy()</code>.
+<p>As everything is based on pointers internally values as <a href="../../SLmetrics/help/NA">NA</a> and out of bounds values (<code>length(x) != length(y)</code>) the compiler does not know how to react - this is undefined behaviour. And therefore it is not enough to wrap your call in <code>try()</code> or <code>tryCatch()</code> to recover from sudden errors. Your <code>R</code>-session <em>will</em> most likely just crash.
+A workaround is to create a wrapper around <code><a href="../../SLmetrics/help/accuracy">accuracy()</a></code> and any other evaluation metrics you are planning to use, and do the sanity checks before it reaches <code><a href="../../SLmetrics/help/accuracy">accuracy()</a></code>.
 </p>
 
 
@@ -58,15 +53,15 @@ weighted.accuracy(...)
 <tr><td><code id="...">...</code></td>
 <td>
 
-<p>Arguments passed on to <code>accuracy.factor</code>, <code>weighted.accuracy.factor</code>, <code>accuracy.cmatrix</code>
+<p>Arguments passed on to <code><a href="../../SLmetrics/help/accuracy.factor">accuracy.factor</a></code>, <code><a href="../../SLmetrics/help/weighted.accuracy.factor">weighted.accuracy.factor</a></code>, <code><a href="../../SLmetrics/help/accuracy.cmatrix">accuracy.cmatrix</a></code>
 </p>
 
 <dl>
-<dt><code>actual,predicted</code></dt><dd><p>A pair of &lt;integer&gt; or &lt;factor&gt; vectors of length <code class="reqn">n</code>, and <code class="reqn">k</code> levels.</p>
+<dt><code>actual,predicted</code></dt><dd><p>A pair of &lt;<a href="../../SLmetrics/help/integer">integer</a>&gt; or &lt;<a href="../../SLmetrics/help/factor">factor</a>&gt; vectors of <a href="../../SLmetrics/help/length">length</a> <code class="reqn">n</code>, and <code class="reqn">k</code> levels.</p>
 </dd>
-<dt><code>w</code></dt><dd><p>A &lt;double&gt; vector of sample weights.</p>
+<dt><code>w</code></dt><dd><p>A &lt;<a href="../../SLmetrics/help/double">double</a>&gt; vector of sample weights.</p>
 </dd>
-<dt><code>x</code></dt><dd><p>A confusion matrix created <code>cmatrix()</code>.</p>
+<dt><code>x</code></dt><dd><p>A confusion matrix created <code><a href="../../SLmetrics/help/cmatrix">cmatrix()</a></code>.</p>
 </dd>
 </dl>
 </td></tr>
@@ -75,7 +70,7 @@ weighted.accuracy(...)
 
 <h3>Value</h3>
 
-<p>A &lt;double&gt;-value
+<p>A &lt;<a href="../../SLmetrics/help/double">double</a>&gt;-value
 </p>
 
 
@@ -92,83 +87,83 @@ weighted.accuracy(...)
 <h3>See Also</h3>
 
 <p>Other Classification: 
-<code>baccuracy()</code>,
-<code>brier.score()</code>,
-<code>ckappa()</code>,
-<code>cmatrix()</code>,
-<code>cross.entropy()</code>,
-<code>dor()</code>,
-<code>fbeta()</code>,
-<code>fdr()</code>,
-<code>fer()</code>,
-<code>fmi()</code>,
-<code>fpr()</code>,
-<code>hammingloss()</code>,
-<code>jaccard()</code>,
-<code>logloss()</code>,
-<code>mcc()</code>,
-<code>nlr()</code>,
-<code>npv()</code>,
-<code>plr()</code>,
-<code>pr.curve()</code>,
-<code>precision()</code>,
-<code>recall()</code>,
-<code>relative.entropy()</code>,
-<code>roc.curve()</code>,
-<code>shannon.entropy()</code>,
-<code>specificity()</code>,
-<code>zerooneloss()</code>
+<code><a href="../../SLmetrics/help/baccuracy">baccuracy</a>()</code>,
+<code><a href="../../SLmetrics/help/brier.score">brier.score</a>()</code>,
+<code><a href="../../SLmetrics/help/ckappa">ckappa</a>()</code>,
+<code><a href="../../SLmetrics/help/cmatrix">cmatrix</a>()</code>,
+<code><a href="../../SLmetrics/help/cross.entropy">cross.entropy</a>()</code>,
+<code><a href="../../SLmetrics/help/dor">dor</a>()</code>,
+<code><a href="../../SLmetrics/help/fbeta">fbeta</a>()</code>,
+<code><a href="../../SLmetrics/help/fdr">fdr</a>()</code>,
+<code><a href="../../SLmetrics/help/fer">fer</a>()</code>,
+<code><a href="../../SLmetrics/help/fmi">fmi</a>()</code>,
+<code><a href="../../SLmetrics/help/fpr">fpr</a>()</code>,
+<code><a href="../../SLmetrics/help/hammingloss">hammingloss</a>()</code>,
+<code><a href="../../SLmetrics/help/jaccard">jaccard</a>()</code>,
+<code><a href="../../SLmetrics/help/logloss">logloss</a>()</code>,
+<code><a href="../../SLmetrics/help/mcc">mcc</a>()</code>,
+<code><a href="../../SLmetrics/help/nlr">nlr</a>()</code>,
+<code><a href="../../SLmetrics/help/npv">npv</a>()</code>,
+<code><a href="../../SLmetrics/help/plr">plr</a>()</code>,
+<code><a href="../../SLmetrics/help/pr.curve">pr.curve</a>()</code>,
+<code><a href="../../SLmetrics/help/precision">precision</a>()</code>,
+<code><a href="../../SLmetrics/help/recall">recall</a>()</code>,
+<code><a href="../../SLmetrics/help/relative.entropy">relative.entropy</a>()</code>,
+<code><a href="../../SLmetrics/help/roc.curve">roc.curve</a>()</code>,
+<code><a href="../../SLmetrics/help/shannon.entropy">shannon.entropy</a>()</code>,
+<code><a href="../../SLmetrics/help/specificity">specificity</a>()</code>,
+<code><a href="../../SLmetrics/help/zerooneloss">zerooneloss</a>()</code>
 </p>
 <p>Other Supervised Learning: 
-<code>baccuracy()</code>,
-<code>brier.score()</code>,
-<code>ccc()</code>,
-<code>ckappa()</code>,
-<code>cmatrix()</code>,
-<code>cross.entropy()</code>,
-<code>deviance.gamma()</code>,
-<code>deviance.poisson()</code>,
-<code>deviance.tweedie()</code>,
-<code>dor()</code>,
-<code>fbeta()</code>,
-<code>fdr()</code>,
-<code>fer()</code>,
-<code>fmi()</code>,
-<code>fpr()</code>,
-<code>hammingloss()</code>,
-<code>huberloss()</code>,
-<code>jaccard()</code>,
-<code>logloss()</code>,
-<code>mae()</code>,
-<code>mape()</code>,
-<code>mcc()</code>,
-<code>mpe()</code>,
-<code>mse()</code>,
-<code>nlr()</code>,
-<code>npv()</code>,
-<code>pinball()</code>,
-<code>plr()</code>,
-<code>pr.curve()</code>,
-<code>precision()</code>,
-<code>rae()</code>,
-<code>recall()</code>,
-<code>relative.entropy()</code>,
-<code>rmse()</code>,
-<code>rmsle()</code>,
-<code>roc.curve()</code>,
-<code>rrmse()</code>,
-<code>rrse()</code>,
-<code>rsq()</code>,
-<code>shannon.entropy()</code>,
-<code>smape()</code>,
-<code>specificity()</code>,
-<code>zerooneloss()</code>
+<code><a href="../../SLmetrics/help/baccuracy">baccuracy</a>()</code>,
+<code><a href="../../SLmetrics/help/brier.score">brier.score</a>()</code>,
+<code><a href="../../SLmetrics/help/ccc">ccc</a>()</code>,
+<code><a href="../../SLmetrics/help/ckappa">ckappa</a>()</code>,
+<code><a href="../../SLmetrics/help/cmatrix">cmatrix</a>()</code>,
+<code><a href="../../SLmetrics/help/cross.entropy">cross.entropy</a>()</code>,
+<code><a href="../../SLmetrics/help/deviance.gamma">deviance.gamma</a>()</code>,
+<code><a href="../../SLmetrics/help/deviance.poisson">deviance.poisson</a>()</code>,
+<code><a href="../../SLmetrics/help/deviance.tweedie">deviance.tweedie</a>()</code>,
+<code><a href="../../SLmetrics/help/dor">dor</a>()</code>,
+<code><a href="../../SLmetrics/help/fbeta">fbeta</a>()</code>,
+<code><a href="../../SLmetrics/help/fdr">fdr</a>()</code>,
+<code><a href="../../SLmetrics/help/fer">fer</a>()</code>,
+<code><a href="../../SLmetrics/help/fmi">fmi</a>()</code>,
+<code><a href="../../SLmetrics/help/fpr">fpr</a>()</code>,
+<code><a href="../../SLmetrics/help/hammingloss">hammingloss</a>()</code>,
+<code><a href="../../SLmetrics/help/huberloss">huberloss</a>()</code>,
+<code><a href="../../SLmetrics/help/jaccard">jaccard</a>()</code>,
+<code><a href="../../SLmetrics/help/logloss">logloss</a>()</code>,
+<code><a href="../../SLmetrics/help/mae">mae</a>()</code>,
+<code><a href="../../SLmetrics/help/mape">mape</a>()</code>,
+<code><a href="../../SLmetrics/help/mcc">mcc</a>()</code>,
+<code><a href="../../SLmetrics/help/mpe">mpe</a>()</code>,
+<code><a href="../../SLmetrics/help/mse">mse</a>()</code>,
+<code><a href="../../SLmetrics/help/nlr">nlr</a>()</code>,
+<code><a href="../../SLmetrics/help/npv">npv</a>()</code>,
+<code><a href="../../SLmetrics/help/pinball">pinball</a>()</code>,
+<code><a href="../../SLmetrics/help/plr">plr</a>()</code>,
+<code><a href="../../SLmetrics/help/pr.curve">pr.curve</a>()</code>,
+<code><a href="../../SLmetrics/help/precision">precision</a>()</code>,
+<code><a href="../../SLmetrics/help/rae">rae</a>()</code>,
+<code><a href="../../SLmetrics/help/recall">recall</a>()</code>,
+<code><a href="../../SLmetrics/help/relative.entropy">relative.entropy</a>()</code>,
+<code><a href="../../SLmetrics/help/rmse">rmse</a>()</code>,
+<code><a href="../../SLmetrics/help/rmsle">rmsle</a>()</code>,
+<code><a href="../../SLmetrics/help/roc.curve">roc.curve</a>()</code>,
+<code><a href="../../SLmetrics/help/rrmse">rrmse</a>()</code>,
+<code><a href="../../SLmetrics/help/rrse">rrse</a>()</code>,
+<code><a href="../../SLmetrics/help/rsq">rsq</a>()</code>,
+<code><a href="../../SLmetrics/help/shannon.entropy">shannon.entropy</a>()</code>,
+<code><a href="../../SLmetrics/help/smape">smape</a>()</code>,
+<code><a href="../../SLmetrics/help/specificity">specificity</a>()</code>,
+<code><a href="../../SLmetrics/help/zerooneloss">zerooneloss</a>()</code>
 </p>
 
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>## Classes and
+<p><a href='../Example/accuracy'>Run examples</a></p><pre><code class='language-R'>## Classes and
 ## seed
 set.seed(1903)
 classes &lt;- c("Kebab", "Falafel")
@@ -193,7 +188,8 @@ SLmetrics::accuracy(
 
 </code></pre>
 
-</main>
+<hr /><div style="text-align: center;">[Package <em>SLmetrics</em> version 0.3-4 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
+<script src="/doc/html/prism.js"></script>
 </body></html>
